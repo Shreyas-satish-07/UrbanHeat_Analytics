@@ -1,0 +1,292 @@
+
+/* UrbanHeat Analytics
+   Global Urban Heat Dataset Extraction
+   Landsat 8 + NASA SRTM
+   Period: 2015–2025
+*/
+
+// ========================================
+// 1. CONFIGURATION
+// ========================================
+
+var TEST_MODE = true;
+var SAMPLES = 5000;
+var SCALE = 100;
+
+// City, Country, Longitude, Latitude
+var cities = [
+  ['Bengaluru', 'India', 77.5946, 12.9716],
+  ['Delhi', 'India', 77.2090, 28.6139],
+  ['Mumbai', 'India', 72.8777, 19.0760],
+  ['Chennai', 'India', 80.2707, 13.0827],
+  ['Hyderabad', 'India', 78.4867, 17.3850],
+  ['London', 'United Kingdom', -0.1276, 51.5072],
+  ['Dubai', 'United Arab Emirates', 55.2708, 25.2048],
+  ['Tokyo', 'Japan', 139.6917, 35.6895],
+  ['Singapore', 'Singapore', 103.8198, 1.3521],
+  ['New_York', 'United States', -74.0060, 40.7128]
+];
+
+// ========================================
+// 2. LOAD SATELLITE DATA
+// ========================================
+
+var landsat = ee.ImageCollection(
+  'LANDSAT/LC08/C02/T1_L2'
+).filter(
+  ee.Filter.eq('PROCESSING_LEVEL', 'L2SP')
+);
+
+var elevation = ee.Image('USGS/SRTMGL1_003')
+  .select('elevation')
+  .rename('elevation_m');
+
+var fields = [
+  'city',
+  'country',
+  'year',
+  'latitude',
+  'longitude',
+  'LST_C',
+  'NDVI',
+  'NDBI',
+  'NDWI',
+  'elevation_m',
+  'valid_observations'
+];
+
+// ========================================
+// 3. NORMALIZED DIFFERENCE INDEX
+// ========================================
+
+function index(a, b, name) {
+  var denom = a.add(b);
+
+  return a.subtract(b)
+    .divide(denom)
+    .updateMask(denom.abs().gt(0.000001))
+    .updateMask(a.gte(0).and(b.gte(0)))
+    .rename(name);
+}
+
+// ========================================
+// 4. DATA PREPROCESSING
+// ========================================
+
+function prepare(image) {
+
+  // Remove clouds, cloud shadows, snow,
+  // cirrus and invalid pixels.
+
+  var clear = image.select('QA_PIXEL')
+    .bitwiseAnd(63)
+    .eq(0);
+
+  var unsaturated = image
+    .select('QA_RADSAT')
+    .eq(0);
+
+  // Apply surface reflectance scaling.
+
+  var sr = image.select([
+    'SR_B3',
+    'SR_B4',
+    'SR_B5',
+    'SR_B6'
+  ]).multiply(0.0000275).add(-0.2);
+
+  var green = sr.select('SR_B3');
+  var red = sr.select('SR_B4');
+  var nir = sr.select('SR_B5');
+  var swir = sr.select('SR_B6');
+
+  // Land surface temperature in Celsius.
+
+  var lst = image.select('ST_B10')
+    .multiply(0.00341802)
+    .add(149)
+    .subtract(273.15)
+    .rename('LST_C');
+
+  // Vegetation index.
+  var ndvi = index(nir, red, 'NDVI');
+
+  // Built-up index.
+  var ndbi = index(swir, nir, 'NDBI');
+
+  // Water index.
+  var ndwi = index(green, nir, 'NDWI');
+
+  // Combine environmental variables.
+
+  var stack = ee.Image.cat([
+    lst,
+    ndvi,
+    ndbi,
+    ndwi
+  ]).updateMask(clear.and(unsaturated));
+
+  return stack.updateMask(
+    stack.mask().reduce(ee.Reducer.min())
+  ).copyProperties(
+    image,
+    ['system:time_start']
+  );
+}
+
+// ========================================
+// 5. EXTRACT CITY-WISE DATA
+// ========================================
+
+function extract(city, year) {
+
+  // CORRECTED: Automatic UTM projection.
+
+  var zone = Math.floor(
+    (city[2] + 180) / 6
+  ) + 1;
+
+  var epsg = (
+    city[3] >= 0 ? 32600 : 32700
+  ) + zone;
+
+  var GRID = ee.Projection(
+    'EPSG:' + epsg
+  ).atScale(SCALE);
+
+  // Study area: 15 km radius.
+
+  var region = ee.Geometry.Point([
+    city[2],
+    city[3]
+  ]).buffer(15000);
+
+  // Select annual observation period.
+
+  var start = ee.Date.fromYMD(year, 1, 1);
+  var end = start.advance(1, 'year');
+
+  var images = landsat
+    .filterBounds(region)
+    .filterDate(start, end)
+    .map(prepare);
+
+  // Count valid satellite observations.
+
+  var count = images.select('LST_C')
+    .count()
+    .rename('valid_observations');
+
+  // Create annual median composite.
+  // Require at least three valid observations.
+
+  var composite = images.median()
+    .updateMask(count.gte(3))
+    .addBands(elevation)
+    .addBands(ee.Image.pixelLonLat())
+    .addBands(count);
+
+  // Consistent geographical sampling.
+
+  var candidates = ee.Image.pixelLonLat()
+    .sample({
+      region: region,
+      projection: GRID,
+      numPixels: SAMPLES,
+      seed: 42,
+      geometries: true,
+      tileScale: 4
+    });
+
+  var samples = composite.sampleRegions({
+    collection: candidates,
+    projection: GRID,
+    geometries: false,
+    tileScale: 4
+  }).map(function(feature) {
+
+    return feature.set({
+      city: city[0],
+      country: city[1],
+      year: year
+    });
+
+  });
+
+  return samples;
+}
+
+// ========================================
+// 6. SELECT CITIES AND YEARS
+// ========================================
+
+var selected = TEST_MODE
+  ? cities.slice(0, 1)
+  : cities;
+
+var years = TEST_MODE
+  ? [2015]
+  : [
+      2015, 2016, 2017,
+      2018, 2019, 2020,
+      2021, 2022, 2023,
+      2024, 2025
+    ];
+
+// ========================================
+// 7. PROCESS AND EXPORT DATA
+// ========================================
+
+selected.forEach(function(city) {
+
+  var merged = ee.FeatureCollection([]);
+
+  years.forEach(function(year) {
+
+    merged = merged.merge(
+      extract(city, year)
+    );
+
+  });
+
+  // Display test results.
+
+  if (TEST_MODE) {
+
+    print('City:', city[0]);
+
+    print('Sample rows:', merged.limit(5));
+
+    print('Valid sample count:', merged.size());
+
+    Map.centerObject(
+      ee.Geometry.Point([
+        city[2],
+        city[3]
+      ]),
+      10
+    );
+
+  }
+
+  // Export CSV to Google Drive.
+
+  Export.table.toDrive({
+
+    collection: merged,
+
+    description: 'UrbanHeat_' + city[0] +
+      (TEST_MODE ? '_test' : '_2015_2025'),
+
+    folder: 'UrbanHeat_Global',
+
+    fileFormat: 'CSV',
+
+    selectors: fields
+
+  });
+
+});
+
+print('Export tasks created.');
+print('Open the Tasks tab to export the CSV.');

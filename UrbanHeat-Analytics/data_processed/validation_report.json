@@ -1,0 +1,213 @@
+{
+  "generated_at": "2026-12-07T06:45:30.280811+00:00",
+  "global_dataset": {
+    "total_rows": 537714,
+    "total_columns_raw": 11,
+    "total_columns_enriched": 20,
+    "cities": 10,
+    "countries": 6,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "city_year_combinations": 110,
+    "unique_locations": 49698,
+    "locations_all_11_years": 45855,
+    "missing_values": 0,
+    "exact_duplicates": 0,
+    "files": [
+      {
+        "file": "UrbanHeat_Bengaluru_2015_2025.csv",
+        "size_bytes": 8029654,
+        "rows": 56302,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Bengaluru",
+        "country": "India"
+      },
+      {
+        "file": "UrbanHeat_Chennai_2015_2025.csv",
+        "size_bytes": 7600386,
+        "rows": 54920,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Chennai",
+        "country": "India"
+      },
+      {
+        "file": "UrbanHeat_Delhi_2015_2025.csv",
+        "size_bytes": 7571815,
+        "rows": 54362,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Delhi",
+        "country": "India"
+      },
+      {
+        "file": "UrbanHeat_Dubai_2015_2025.csv",
+        "size_bytes": 8620012,
+        "rows": 56463,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Dubai",
+        "country": "United Arab Emirates"
+      },
+      {
+        "file": "UrbanHeat_Hyderabad_2015_2025.csv",
+        "size_bytes": 7651154,
+        "rows": 53625,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Hyderabad",
+        "country": "India"
+      },
+      {
+        "file": "UrbanHeat_London_2015_2025.csv",
+        "size_bytes": 8342960,
+        "rows": 55564,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "London",
+        "country": "United Kingdom"
+      },
+      {
+        "file": "UrbanHeat_Mumbai_2015_2025.csv",
+        "size_bytes": 7601823,
+        "rows": 55077,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Mumbai",
+        "country": "India"
+      },
+      {
+        "file": "UrbanHeat_New_York_2015_2025.csv",
+        "size_bytes": 7992884,
+        "rows": 53448,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "New_York",
+        "country": "United States"
+      },
+      {
+        "file": "UrbanHeat_Singapore_2015_2025.csv",
+        "size_bytes": 6262403,
+        "rows": 43127,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Singapore",
+        "country": "Singapore"
+      },
+      {
+        "file": "UrbanHeat_Tokyo_2015_2025.csv",
+        "size_bytes": 7578521,
+        "rows": 54826,
+        "cols": 11,
+        "missing": 0,
+        "duplicates": 0,
+        "city": "Tokyo",
+        "country": "Japan"
+      }
+    ],
+    "test_file_verification": {
+      "present": true,
+      "excluded_from_global": true,
+      "file": "UrbanHeat_Bengaluru_test.csv",
+      "rows": 5119,
+      "matched_rows_in_blr_2015": 5119,
+      "max_lst_diff": 0.0
+    }
+  },
+  "bengaluru_case_study": {
+    "raw_total_rows": 55000,
+    "clean_total_rows": 54767,
+    "duplicates_removed_total": 233,
+    "unique_locations": 19909,
+    "matched_all_3_years_locations": 14949,
+    "radius_note": "~25 km buffer around Bengaluru center (distinct from 15 km global dataset; kept strictly separate)",
+    "files": [
+      {
+        "file": "Urban_Heat_Bengaluru_2015.csv",
+        "year": 2015,
+        "size_bytes": 2373760,
+        "raw_rows": 20000,
+        "raw_cols": [
+          "latitude",
+          "longitude",
+          "LST_C",
+          "NDVI",
+          "NDBI",
+          "NDWI",
+          "elevation_m"
+        ],
+        "exact_row_duplicates": 91,
+        "coordinate_duplicates_removed": 91,
+        "clean_rows": 19909,
+        "missing_values": 0
+      },
+      {
+        "file": "Urban_Heat_Bengaluru_2020.csv",
+        "year": 2020,
+        "size_bytes": 2373845,
+        "raw_rows": 20000,
+        "raw_cols": [
+          "latitude",
+          "longitude",
+          "LST_C",
+          "NDVI",
+          "NDBI",
+          "NDWI",
+          "elevation_m"
+        ],
+        "exact_row_duplicates": 91,
+        "coordinate_duplicates_removed": 91,
+        "clean_rows": 19909,
+        "missing_values": 0
+      },
+      {
+        "file": "Urban_Heat_Bengaluru_2025.csv",
+        "year": 2025,
+        "size_bytes": 2563002,
+        "raw_rows": 15000,
+        "raw_cols": [
+          "system:index",
+          "LST_C",
+          "NDBI",
+          "NDVI",
+          "NDWI",
+          "elevation_m",
+          "latitude",
+          "longitude",
+          ".geo"
+        ],
+        "exact_row_duplicates": 0,
+        "coordinate_duplicates_removed": 51,
+        "clean_rows": 14949,
+        "missing_values": 0
+      }
+    ]
+  },
+  "artifacts": {
+    "global_parquet": "data_processed\\global_clean.parquet",
+    "global_parquet_bytes": 18508606,
+    "bengaluru_parquet": "data_processed\\bengaluru_study.parquet",
+    "bengaluru_parquet_bytes": 2077668
+  }
+}

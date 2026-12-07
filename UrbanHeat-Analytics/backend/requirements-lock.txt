@@ -1,0 +1,13 @@
+# Exact tested Python environment versions (Python 3.15.0 on Windows x64)
+# Required to load the pre-trained joblib models without sklearn/numpy pickle mismatch.
+fastapi==0.165.2
+httpx==0.29.0
+joblib==1.6.0
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+pydantic==2.14.4
+pytest==9.2.0
+scikit-learn==1.9.1
+scipy==1.18.1
+uvicorn==0.55.0

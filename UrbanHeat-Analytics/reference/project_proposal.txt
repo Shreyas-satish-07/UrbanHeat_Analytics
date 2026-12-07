@@ -1,0 +1,425 @@
+Project: UrbanHeat Analytics
+Title: Exploratory Data Analysis and Visualization of Urban Heat and Its Influencing Factors Across Global Cities
+
+Primary SDG: SDG 11 – Sustainable Cities and Communities
+
+Supporting SDGs: SDG 13 – Climate Action and SDG 15 – Life on Land
+1. Abstract
+Rapid urbanization, increasing population density, reduction in vegetation and expansion of built-up areas are important factors associated with urban heating. Understanding the relationship between these environmental factors and urban temperatures is essential for sustainable urban development.
+
+This project aims to perform exploratory data analysis and visualization of urban heat across multiple cities using publicly available environmental datasets. Parameters such as land surface temperature, vegetation density, built-up area, water presence, population density and elevation will be analyzed.
+
+Data preprocessing techniques, descriptive statistics, correlation analysis, univariate, bivariate and multivariate analysis will be implemented using Python. Various visualization techniques, including histograms, density plots, scatter plots, box plots, empirical cumulative distribution functions and correlation heatmaps, will be used to identify patterns and relationships.
+
+The project aims to provide data-driven insights into urban thermal conditions and support sustainable urban planning.
+2. Problem statement
+Rapid urban development and changes in land use can contribute to increasing urban temperatures. However, the relationship between temperature and environmental factors such as vegetation, population density, built-up areas and water bodies may vary across different cities.
+
+There is a need to systematically explore and visualize environmental data to understand these relationships, identify patterns in urban heating and determine which factors are most strongly associated with higher surface temperatures.
+3. Objectives
+- Collect real-world, publicly available urban heat and environmental data.
+- Perform data cleaning, deduplication, transformation and missing-value handling.
+- Analyze the distribution and variation of land surface temperatures across cities.
+- Investigate the relationship between vegetation density and surface temperature.
+- Examine the association of population density and built-up areas with urban heating.
+- Study the relationship between water presence and surface temperature.
+- Perform descriptive statistics, grouping, aggregation and correlation analysis.
+- Implement univariate, bivariate and multivariate analysis.
+- Generate different statistical visualizations to identify patterns and relationships.
+- Provide data-driven insights that support sustainable urban development.
+4. Dataset details
+Primary dataset – Global Drivers of Urban Thermal Environments
+I recommend this dataset because it contains sufficient records and multiple environmental parameters suitable for your syllabus. The published dataset description confirms the following details. 
+Zenodo
+
+Total rows90,000
+
+Original variables8
+
+Global cities30
+
+Records per city3,000
+
+
+
+Source
+
+Zenodo
+
+File format
+
+CSV
+
+Download size
+
+4.4 MB
+
+Published
+
+April 7, 2026
+
+License
+
+CC BY 4.0 (Free)
+
+Download dataset 
+The dataset uses real-world environmental data derived from NASA, USGS Landsat, SRTM and the European Commission's Global Human Settlement Layer.
+Dataset columns and their descriptions
+No.	Column	Description	Data type
+1	LST	Land surface temperature	Continuous
+2	NDVI	Vegetation greenness	Continuous
+3	NDBI	Built-up area indicator	Continuous
+4	MNDWI	Surface water indicator	Continuous
+5	Albedo	Surface sunlight reflectivity	Continuous
+6	DEM	Elevation	Continuous
+7	Pop_Density	Population density	Numerical
+8	Built_Fraction	Fraction of built-up land	Continuous
+9	City*	Name of the city	Nominal
+10	Climate_Zone*	Tropical, arid or temperate	Nominal
+11	Heat_Category*	Low, moderate or high	Ordinal
+
+Columns 9–11 will be added during data transformation. Climate zones must be assigned using a verified classification.
+Final proposed dataset structure
+Expected rows before cleaning90,000
+
+
+Proposed columns11
+
+
+
+
+Sample dataset structure:
+City	LST (°C)	NDVI	NDBI	Albedo	Heat category
+Delhi	39.2	0.21	0.58	0.23	High
+London	25.4	0.65	0.22	0.18	Low
+Dubai	43.1	0.08	0.72	0.31	High
+Tokyo	32.6	0.35	0.45	0.20	Moderate
+Singapore	31.8	0.42	0.38	0.19	Moderate
+
+These are illustrative sample values, not actual extracted dataset records.
+Secondary dataset – For Time Series Analysis
+Your Unit 3 specifically includes time-based indexing, grouping and resampling. The primary dataset does not document a date column, so I recommend using an additional free dataset for this purpose.
+Parameter	Details
+Dataset	Yale Surface Urban Heat Islands V4
+Source	Yale University / NASA
+Period	2003–2018
+Coverage	Over 10,000 urban clusters
+Parameters	Daytime and nighttime UHI intensity
+Availability	Free
+
+The dataset provides annual and seasonal heat island intensity observations. Monthly composites are also available through Google Earth Engine. 
+NASA Open Data Portal+1
+
+
+Access NASA dataset
+
+Access Yale data explorer
+
+We can select a subset of cities and export their time-series observations instead of processing the entire global dataset.
+
+5. Types of graphs and visualizations
+The following visualizations are directly aligned with Unit 4 of your syllabus.
+A. Visualizing amounts
+
+0°C15°C30°C45°C60°CDelhiDubaiLondonTokyo
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+Bar graph
+Compare average surface temperatures across cities.
+
+
+Low heat
+
+Moderate heat
+
+High heat
+
+
+06501.3K2K2.6KDelhiLondonDubai
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+Grouped bar chart
+Compare heat categories across cities.
+
+B. Visualizing distributions
+Histogram
+Distribution of land surface temperature.
+KDE / Density plot
+Identify the shape of temperature distributions.
+Box plot
+Compare median, quartiles and outliers.
+Violin plot
+Compare multiple temperature distributions.
+
+C. ECDF and Q-Q plots
+These two are explicitly mentioned in your syllabus, so including them is important.
+ECDF plot
+Shows the proportion of observations below a given temperature.
+Q-Q plot
+Examine whether temperatures follow a normal distribution.
+
+D. Visualizing associations
+
+21°C28°C35°C42°C49°C00.20.40.60.8
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+Scatter plot
+Relationship between vegetation and temperature.
+Correlation heatmap
+Relationships among numerical parameters.
+Bubble chart
+Temperature, built-up fraction and population density.
+
+
+
+
+
+
+
+
+
+
+Pair plot
+Multivariate relationships among environmental parameters.
+
+E. Visualizing proportions and uncertainty
+
+
+High heat
+
+Low heat
+
+Moderate heat
+
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+Pie / Donut chart
+Proportion of observations in each heat category.
+Error bar plot
+Display variability or uncertainty in mean temperatures.
+
+F. Time series visualization
+
+Daytime UHINighttime UHI
+
+0.7°C1.4°C2.1°C2.8°C3.5°C200320062009201220152018
+
+
+
+
+
+
+
+
+
+
+      
+
+
+
+
+Line graph: Analyze changes in urban heat island intensity over time using the secondary dataset.
+
+All the graph values shown above are illustrative.
+
+6. Mapping the project to your entire DEV syllabus
+This is an important section to explain to your professor because it demonstrates that your project is not restricted to simple graph generation.
+Unit 1 – Introduction to EDA
+Syllabus topic	Implementation in project
+Steps in EDA	Collection, cleaning, exploration and visualization
+Discrete data	Number of observations per city
+Continuous data	Temperature, NDVI and elevation
+Categorical data	City and climate zone
+Nominal scale	City names
+Ordinal scale	Low, moderate and high heat
+Interval scale	Temperature in Celsius
+Ratio scale	Population density
+Software tools	Python, Pandas, NumPy, Seaborn
+
+Unit 2 – Transformation techniques
+Syllabus topic	Implementation in project
+Data deduplication	Identify and investigate duplicate records
+Replacing values	Standardize invalid entries and missing-value markers
+Discretization	Convert temperature into heat categories
+Binning	Divide temperature observations into intervals
+Missing data	Detect and analyze null values
+Traditional methods	Mean or median imputation where appropriate
+Maximum Likelihood Estimation	Estimate distribution parameters such as mean and variance
+
+For example, temperature can be categorized using binning:
+Illustrative binning thresholds. Final thresholds can be determined using the actual dataset distribution.
+Unit 3 – Descriptive statistics
+Syllabus topic	Implementation in project
+Mean	Average temperature
+Median	Median temperature of each city
+Mode	Most frequent heat category
+Range	Maximum minus minimum temperature
+Variance	Temperature dispersion
+Standard deviation	Variation in temperatures
+Quartiles and IQR	Analyze distribution and outliers
+GroupBy	Group observations by city
+Aggregation	Calculate minimum, maximum and average
+Pivot tables	City-wise heat category summary
+Cross-tabulation	Climate zone vs heat category
+Correlation	NDVI vs LST, NDBI vs LST
+Univariate analysis	Analyze temperature individually
+Bivariate analysis	Analyze vegetation vs temperature
+Multivariate analysis	Temperature, vegetation, population and built-up area
+Time series	Monthly and annual UHI observations
+Time-based indexing	Use observation dates as index
+Resampling	Aggregate monthly observations into annual data
+
+Unit 4 – Visualizing data
+Syllabus topic	Graph selected
+Visualizing amounts	Bar chart
+Mapping data onto aesthetics	Bubble chart
+Histograms and bin width	Histogram
+Density plots	KDE plot
+Multiple distributions	Box and violin plots
+ECDF	ECDF plot
+Q-Q plots	Normal Q-Q plot
+Associations between variables	Scatter plot
+Multiple quantitative variables	Pair plot
+Visualizing uncertainty	Error bar plot
+Visualizing proportions	Pie and donut charts
+Coordinate systems and scales	Scatter plots with linear or log scales
+
+Unit 5 – Pandas and data wrangling
+Syllabus topic	Implementation in project
+Arrays and vectorized computation	NumPy numerical operations
+Pandas data structures	Series and DataFrames
+Data loading	pd.read_csv()
+Descriptive statistics	describe()
+File formats	CSV, Excel and Parquet
+Missing data	isnull(), fillna(), dropna()
+Data transformation	replace(), cut(), astype()
+String manipulation	Standardizing city names
+Hierarchical indexing	City and climate zone
+Combining datasets	Concatenating 30 city CSV files
+Merging datasets	Joining verified city metadata
+Reshaping	melt()
+Pivoting	pivot_table()
+Database interaction	Optional SQLite storage
+Web scraping and APIs	Optional automated data acquisition
+
+
+7. Overall project workflow
+Data collection
+30 CSV files – 90,000 observations
+Data integration
+Combine datasets using Pandas
+Cleaning and transformation
+Duplicates, null values, binning and data types
+Descriptive statistics
+Mean, median, variance, quartiles and aggregation
+Exploratory data analysis
+Univariate, bivariate and multivariate analysis
+Data visualization
+15+ visualization techniques
+Time series analysis
+Using the supplementary Yale dataset
+Results and conclusions
+Environmental insights and sustainable urban planning
+
+8. Software and technologies required
+Tool	Purpose
+Python	Primary programming language
+Pandas	Data manipulation and cleaning
+NumPy	Numerical computation
+Matplotlib	Basic visualizations
+Seaborn	Statistical visualizations
+SciPy	Statistical analysis and Q-Q plots
+Plotly	Interactive visualizations
+Jupyter Notebook	Project implementation
+Streamlit (optional)	Interactive dashboard
+
+All these tools can be used for free.
+
+9. Brief explanation to give your professor
+Our project is titled UrbanHeat Analytics, which focuses on the exploratory data analysis and visualization of urban heat across global cities.
+
+We are planning to use a publicly available dataset containing 90,000 observations from 30 different cities, with eight original environmental variables, including land surface temperature, vegetation, built-up area, water presence, population density and elevation.
+
+We will combine the city-wise datasets and perform data cleaning, deduplication, binning, missing-value handling and data transformation.
+
+We will then perform descriptive statistics, correlation, univariate, bivariate and multivariate analysis to understand the environmental factors associated with urban heating.
+
+For visualization, we will implement histograms, density plots, box plots, violin plots, ECDF plots, Q-Q plots, scatter plots, correlation heatmaps and proportion charts.
+
+We also plan to use a supplementary urban heat island dataset for time series analysis.
+
+Our main objective is to understand urban heating patterns and their associated environmental factors, while implementing the concepts covered in our Data Exploration and Visualization syllabus.
+
+The project primarily supports SDG 11, Sustainable Cities and Communities, and SDG 13, Climate Action.
+
+
+
+
+Final project summary
+Requirement	Final selection
+Project name	UrbanHeat Analytics
+Domain	Environmental data analysis
+Primary dataset	Global Drivers of Urban Thermal Environments
+Geographical coverage	30 global cities
+Original rows	90,000
+Original variables	8
+Proposed final columns	11
+Secondary dataset	Yale UHI
+Visualizations	15+
+Syllabus coverage	All five units, with some optional topics
+Dataset cost	Free
+Programming language	Python
+
+Important: I have verified the primary dataset's published description, record count, variables and license. The actual CSV files still need to be inspected before confirming missing values, duplicates, exact column counts and cleaning requirements. I have deliberately included a secondary dataset because time series analysis is a significant part of your syllabus and the primary dataset does not document a time varia
